@@ -297,31 +297,41 @@ function App() {
                     <Clock className="h-6 w-6 text-emerald-600 mt-1" />
                     <div>
                       <h4 className="text-xl font-semibold text-gray-800">Horarios</h4>
-                      {/*Horario verano <p className="text-gray-600">Martes - Domingo</p>
-                        <p className="text-gray-600 font-semibold">19:00 - 23:30</p>
-                        <div className="h-1" /> */}
-                      <p className="text-gray-600">Lunes y Martes </p>
-                        <p className="text-gray-600 font-semibold">DESCANSO</p>
-                        <div className="h-1" />
-                        <p className="text-gray-600">Miércoles</p>
-                      <p className="text-gray-600 font-semibold">13:00 - 15:00</p>
-                      <p className="text-gray-600 font-semibold">19:00 - 22:00</p>
-                      <div className="h-1" />
-                        <p className="text-gray-600">Jueves</p>
-                      <p className="text-gray-600 font-semibold">13:00 - 15:00</p>
-                      <p className="text-gray-600 font-semibold">19:00 - 22:00</p>
-                      <div className="h-1" />
-                      <p className="text-gray-600">Viernes</p>
-                      <p className="text-gray-600 font-semibold">13:00 - 15:00</p>
-                      <p className="text-gray-600 font-semibold">19:00 - 22:00</p>
-                      <div className="h-1" />
-                      <p className="text-gray-600">Sábado</p>
-                      <p className="text-gray-600 font-semibold">13:00 - 15:00</p>
-                      <p className="text-gray-600 font-semibold">19:00 - 22:00</p>
-                      <div className="h-1" />
-                      <p className="text-gray-600">Domingo</p>
-                      <p className="text-gray-600 font-semibold">13:00 - 15:00</p>
-                      <p className="text-gray-600 font-semibold">19:00 - 22:00</p>
+                      {(() => {
+                        const month = new Date().getMonth() + 1;
+                        if (month === 7) {
+                          // Julio: Martes - Domingo 19:00 - 22:30
+                          return (
+                            <>
+                              <p className="text-gray-600">Lunes</p>
+                              <p className="text-gray-600 font-semibold">DESCANSO</p>
+                              <div className="h-1" />
+                              <p className="text-gray-600">Martes - Domingo</p>
+                              <p className="text-gray-600 font-semibold">19:00 - 22:30</p>
+                            </>
+                          );
+                        } else if (month === 8) {
+                          // Agosto: Lunes - Domingo 19:00 - 22:30
+                          return (
+                            <>
+                              <p className="text-gray-600">Lunes - Domingo</p>
+                              <p className="text-gray-600 font-semibold">19:00 - 22:30</p>
+                            </>
+                          );
+                        } else {
+                          // Septiembre - Diciembre (y resto del año)
+                          return (
+                            <>
+                              <p className="text-gray-600">Lunes y Martes</p>
+                              <p className="text-gray-600 font-semibold">DESCANSO</p>
+                              <div className="h-1" />
+                              <p className="text-gray-600">Miércoles - Domingo</p>
+                              <p className="text-gray-600 font-semibold">13:00 - 15:00</p>
+                              <p className="text-gray-600 font-semibold">19:00 - 22:00</p>
+                            </>
+                          );
+                        }
+                      })()}
                     </div>
                   </div>
 
