@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { MapPin, Clock, Mail, ChevronDown, FileText, MessageCircleMore, X } from 'lucide-react';
+import { MapPin, Clock, Mail, ChevronDown, MessageCircleMore, X } from 'lucide-react';
+import Carta from './components/Carta';
 
 function InstagramIcon({ className }: { className?: string }) {
   return (
@@ -168,37 +169,7 @@ function App() {
         </div>
       </section>
 
-      {/* Carta */}
-      <section id="carta" className="py-16 md:py-20" style={{ background: 'linear-gradient(to bottom, #f9f2e5, #f3e5d0)' }}>
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="text-center mb-12">
-            <h2 className="font-serif text-4xl md:text-5xl font-bold text-gray-800 mb-6">
-              Nuestra carta
-            </h2>
-            <div className="w-24 h-1 bg-emerald-500 mx-auto mb-6" />
-            <p className="font-serif text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
-              Descubre una selección de platos mediterráneos elaborados con los ingredientes más frescos y de proximidad
-            </p>
-          </div>
-
-          <div className="max-w-4xl mx-auto">
-            <div className="rounded-lg shadow-xl overflow-hidden border border-rose-100" style={{ backgroundColor: '#f9f2e5' }}>
-              <div className="p-6 text-center border-t border-rose-100" style={{ backgroundColor: '#f9f2e5' }}>
-                <button
-                  className="inline-flex items-center space-x-2 bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 rounded-full transition-all duration-300 hover:scale-105"
-                  onClick={() => window.open('/carta_santuario.pdf', '_blank')}
-                >
-                  <FileText className="h-5 w-5" />
-                  <span>Ver carta completa (PDF)</span>
-                </button>
-                <p className="font-serif text-lg text-gray-500 mt-3">
-                  También disponible en el restaurante
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Carta />
 
       {/* Historia */}
       <section id="historia" className="py-16 md:py-20" style={{ background: 'linear-gradient(to bottom, #f3e5d0, #ecfdf5)', paddingBottom: '20px' }}>
