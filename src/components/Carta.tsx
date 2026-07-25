@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { FileText } from 'lucide-react';
 import { carta, allergenLabels } from '../data/carta';
+import { gradients } from '../theme';
 
 type Lang = 'es' | 'en';
 
@@ -103,7 +104,7 @@ export default function Carta() {
     <section
       id="carta"
       className="py-16 md:py-20"
-      style={{ background: 'linear-gradient(to bottom, #f9f2e5, #f3e5d0)' }}
+      style={{ background: gradients.cartaSection }}
     >
       <div className="max-w-4xl mx-auto px-6">
         <div className="text-center mb-10">
