@@ -26,7 +26,7 @@ export default function Hero({ onReserve }: { onReserve: () => void }) {
           className="inline-flex items-center px-8 py-3 transition-all duration-300 hover:scale-105"
           style={{ backgroundColor: colors.heroButtonBg, borderRadius: '99px' }}
         >
-          <span className="font-serif text-base font-bold" style={{ color: colors.heroButtonText }}>
+          <span className="font-serif text-xl font-bold" style={{ color: colors.heroButtonText }}>
             Descubre nuestra carta
           </span>
         </button>
@@ -36,7 +36,7 @@ export default function Hero({ onReserve }: { onReserve: () => void }) {
           className="inline-flex items-center px-8 py-3 transition-all duration-300 hover:scale-105"
           style={{ backgroundColor: colors.heroButtonBg, borderRadius: '99px' }}
         >
-          <span className="font-serif text-base" style={{ color: colors.heroButtonText }}>
+          <span className="font-serif text-xl" style={{ color: colors.heroButtonText }}>
             Reserva una mesa
           </span>
         </button>

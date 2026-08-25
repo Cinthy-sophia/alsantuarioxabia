@@ -5,7 +5,7 @@ export const colors = {
   footer: '#ede8cc',
   navBg: 'rgba(249, 242, 229, 0.9)',
   heroButtonBg: 'rgb(233 238 240 / 89%)',
-  heroButtonText: 'rgb(3 102 72)',
+  heroButtonText: 'rgb(2 74 52)',
 };
 
 export const gradients = {
