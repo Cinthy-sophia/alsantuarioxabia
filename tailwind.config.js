@@ -23,35 +23,17 @@ export default {
           200: '#a7f3d0',
           300: '#6ee7b7',
           400: '#34d399',
-          500: '#a5cacf',
+          500: '#10b981',
           600: '#059669',
           700: '#047857',
           800: '#065f46',
           900: '#064e3b',
         }
       },
+      // Solo se declaran las fuentes que realmente se cargan en index.html
       fontFamily: {
-        sans: [
-          '"Roboto"',
-          '"Open Sans"',
-          '"Montserrat"',
-          'ui-sans-serif',
-          'system-ui'
-        ],
-        serif: [
-          '"Playfair Display"',
-          '"Merriweather"',
-          '"Lora"',
-          'ui-serif',
-          'Georgia'
-        ],
-        mono: [
-          '"Fira Mono"',
-          '"Menlo"',
-          '"Monaco"',
-          'ui-monospace',
-          'SFMono-Regular'
-        ]
+        sans: ['"Inter"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        serif: ['"Playfair Display"', 'ui-serif', 'Georgia', 'serif'],
       },
     },
   },

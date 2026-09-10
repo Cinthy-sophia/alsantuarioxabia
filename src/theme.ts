@@ -1,8 +1,11 @@
+const cream = '#f9f2e5';
+
 export const colors = {
-  cream: '#f9f2e5',
+  cream,
   creamDark: '#f3e5d0',
   mint: '#ecfdf5',
-  footer: '#ede8cc',
+  // El degradado de Contacto termina en cream: el footer lo continúa sin corte
+  footer: cream,
   navBg: 'rgba(249, 242, 229, 0.9)',
   heroButtonBg: 'rgb(233 238 240 / 89%)',
   heroButtonText: 'rgb(2 74 52)',

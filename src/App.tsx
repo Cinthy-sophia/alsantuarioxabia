@@ -6,6 +6,7 @@ import Historia from './components/Historia';
 import Contacto from './components/Contacto';
 import Footer from './components/Footer';
 import ReservationModal from './components/ReservationModal';
+import MobileActionBar from './components/MobileActionBar';
 import { colors } from './theme';
 
 function App() {
@@ -16,12 +17,13 @@ function App() {
   return (
     <div className="min-h-screen" style={{ backgroundColor: colors.cream }}>
       <ReservationModal open={showReservationModal} onClose={closeReservationModal} />
-      <Nav />
+      <Nav onReserve={openReservationModal} />
       <Hero onReserve={openReservationModal} />
       <Carta />
       <Historia />
       <Contacto onReserve={openReservationModal} />
       <Footer />
+      <MobileActionBar onReserve={openReservationModal} />
     </div>
   );
 }

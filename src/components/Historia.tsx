@@ -3,6 +3,11 @@ import { ChevronDown } from 'lucide-react';
 import { useIsMobile } from '../hooks/useIsMobile';
 import { galleryImages } from '../data/gallery';
 import { gradients } from '../theme';
+import { RevealFade } from './Reveal';
+
+// La galería se muestra a 260px en móvil y 560px en escritorio.
+const GALLERY_SIZES = '(max-width: 767px) 260px, 560px';
+const stem = (src: string) => src.replace(/\.jpg$/, '');
 
 export default function Historia() {
   const isMobile = useIsMobile();
@@ -20,15 +25,15 @@ export default function Historia() {
   return (
     <section id="historia" className="py-16 md:py-20" style={{ background: gradients.historiaSection, paddingBottom: '20px' }}>
       <div className="max-w-6xl mx-auto px-6">
-        <div className="text-center mb-12 md:mb-16">
+        <RevealFade className="text-center mb-12 md:mb-16">
           <h2 className="font-serif text-4xl md:text-5xl font-bold text-gray-800 mb-6">
             Nuestra historia
           </h2>
           <div className="w-24 h-1 bg-emerald-500 mx-auto" />
-        </div>
+        </RevealFade>
 
         <div className="grid md:grid-cols-2 gap-10 md:gap-12 items-center mb-12 md:mb-16">
-          <div className="space-y-6 text-justify order-2 md:order-1">
+          <RevealFade className="space-y-6 text-justify order-2 md:order-1">
             <h3 className="font-serif text-2xl md:text-4xl font-semibold text-gray-800 text-left">
               Porque algunos lugares no solo se visitan...{isMobile ? <><br />se sienten</> : ' se sienten'}
             </h3>
@@ -41,21 +46,30 @@ export default function Historia() {
             <p className="font-serif text-base md:text-xl text-gray-900 leading-relaxed">
               Este es tu refugio donde el tiempo se detiene, donde la brisa marina acompaña cada conversación y donde la magia del Mediterráneo se vuelve tangible en cada experiencia.
             </p>
-          </div>
-          <div className="relative flex items-center justify-center order-1 md:order-2">
-            <img
-              src="equipo.jpg"
-              alt="Nuestro equipo"
-              className="w-full max-w-lg h-auto aspect-video object-cover rounded-lg shadow-xl"
-            />
-          </div>
+          </RevealFade>
+          <RevealFade delay={120} className="relative flex items-center justify-center order-1 md:order-2">
+            <picture>
+              <source srcSet="equipo.webp" type="image/webp" />
+              <img
+                src="equipo.jpg"
+                alt="Nuestro equipo"
+                loading="lazy"
+                decoding="async"
+                width={1050}
+                height={1400}
+                className="w-full max-w-lg h-auto aspect-video object-cover rounded-lg shadow-xl"
+              />
+            </picture>
+          </RevealFade>
         </div>
 
         {/* Galería */}
         <div className="mb-16 pt-10 md:pt-20">
-          <h3 className="font-serif text-2xl md:text-4xl font-semibold text-gray-800 mb-6">
-            Galería de imágenes
-          </h3>
+          <RevealFade>
+            <h3 className="font-serif text-2xl md:text-4xl font-semibold text-gray-800 mb-6">
+              Galería de imágenes
+            </h3>
+          </RevealFade>
           <div className="relative">
             <button
               onClick={() => handleGalleryArrow('left')}
@@ -81,11 +95,22 @@ export default function Historia() {
                       backgroundColor: '#f3f3f3',
                     }}
                   >
-                    <img
-                      src={img.src}
-                      alt={img.alt}
-                      className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
-                    />
+                    <picture>
+                      <source
+                        type="image/webp"
+                        sizes={GALLERY_SIZES}
+                        srcSet={`${stem(img.src)}-640.webp 640w, ${stem(img.src)}.webp 1600w`}
+                      />
+                      <img
+                        src={img.src}
+                        srcSet={`${stem(img.src)}-640.jpg 640w, ${img.src} 1600w`}
+                        sizes={GALLERY_SIZES}
+                        alt={img.alt}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+                      />
+                    </picture>
                   </div>
                 ))}
               </div>

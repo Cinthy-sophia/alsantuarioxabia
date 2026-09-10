@@ -7,16 +7,25 @@ import { colors } from '../theme';
 export default function Hero({ onReserve }: { onReserve: () => void }) {
   const isMobile = useIsMobile();
   const scrollY = useScrollY();
+  const base = isMobile ? 'frente-movil-3' : 'frente-4';
 
   return (
     <section id="hero" className="relative h-screen flex flex-col items-center justify-center overflow-hidden">
       <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{
-          backgroundImage: isMobile ? 'url(frente-movil-3.jpg)' : 'url(frente-4.jpg)',
-          transform: `translateY(${scrollY * 0.5}px)`,
-        }}
-      />
+        className="absolute inset-0"
+        style={{ transform: `translateY(${scrollY * 0.5}px)` }}
+      >
+        <picture>
+          <source srcSet={`${base}.webp`} type="image/webp" />
+          <img
+            src={`${base}.jpg`}
+            alt="Fachada del restaurante Al Santuario al anochecer"
+            fetchPriority="high"
+            decoding="async"
+            className="w-full h-full object-cover"
+          />
+        </picture>
+      </div>
       <div
         className="absolute inset-0 flex flex-col items-center justify-end z-10 text-center text-white px-6 space-y-4"
         style={{ paddingBottom: '120px' }}

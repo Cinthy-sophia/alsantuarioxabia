@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+/* Las fuentes se cargan desde index.html con preconnect: importarlas aquí
+   duplicaba la descarga y retrasaba el render. */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
