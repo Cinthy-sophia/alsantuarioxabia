@@ -26,7 +26,8 @@ export const defaultSchedule: MonthSchedule = {
   months: [],
   rows: [
     { days: 'Lunes y Martes', hours: 'closed' },
-    { days: 'Miércoles - Domingo', hours: ['13:00 - 15:00', '19:00 - 22:00'] },
+    { days: 'Miércoles', hours: ['19:00 - 22:00'] },
+    { days: 'Jueves - Domingo', hours: ['13:00 - 15:00', '19:00 - 22:00'] },
   ],
 };
 
