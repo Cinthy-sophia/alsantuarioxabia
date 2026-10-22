@@ -1,10 +1,8 @@
-import { useState } from 'react';
 import { FileText } from 'lucide-react';
 import { carta, allergenLabels } from '../data/carta';
 import { gradients } from '../theme';
 import { RevealFade, useReveal } from './Reveal';
-
-type Lang = 'es' | 'en';
+import { useLang } from '../i18n/lang';
 
 const copy = {
   es: {
@@ -47,7 +45,7 @@ function BlueprintLine({ children }: { children: React.ReactNode }) {
 }
 
 export default function Carta() {
-  const [lang, setLang] = useState<Lang>('es');
+  const { lang } = useLang();
   const t = copy[lang];
 
   return (
@@ -60,26 +58,7 @@ export default function Carta() {
         <div className="text-center mb-10">
           <h2 className="font-serif text-4xl md:text-5xl font-bold text-gray-800 mb-6">{t.heading}</h2>
           <div className="w-24 h-1 bg-emerald-500 mx-auto mb-6" />
-          <p className="font-serif text-lg md:text-xl text-gray-600 max-w-3xl mx-auto mb-6">{t.subtitle}</p>
-
-          <div className="inline-flex space-x-2">
-            <button
-              onClick={() => setLang('es')}
-              className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-colors ${
-                lang === 'es' ? 'bg-emerald-600 text-white' : 'bg-white/60 text-gray-600 hover:bg-white'
-              }`}
-            >
-              Español
-            </button>
-            <button
-              onClick={() => setLang('en')}
-              className={`px-4 py-1.5 rounded-full text-sm font-semibold transition-colors ${
-                lang === 'en' ? 'bg-emerald-600 text-white' : 'bg-white/60 text-gray-600 hover:bg-white'
-              }`}
-            >
-              English
-            </button>
-          </div>
+          <p className="font-serif text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">{t.subtitle}</p>
         </div>
 
         <div className="space-y-14">
@@ -108,7 +87,7 @@ export default function Carta() {
                           {dish.price[lang]}
                         </span>
                       </div>
-                      {dish.description[lang].split('\n').map((line, lineIdx) => (
+                      {dish.description[lang] && dish.description[lang].split('\n').map((line, lineIdx) => (
                         <p key={lineIdx} className="font-serif text-gray-600 mt-1">
                           {line}
                         </p>
@@ -129,9 +108,17 @@ export default function Carta() {
                   ))}
 
                   {category.groups && category.groups.length > 0 && (
-                    <div className="grid sm:grid-cols-2 gap-x-8 gap-y-8 pt-2">
+                    <div className="pt-2">
+                    {category.groupsTitle && (
+                      <RevealFade delay={category.dishes.length * 90}>
+                        <h5 className="font-serif text-lg font-semibold text-gray-800 uppercase tracking-wide text-center mb-5">
+                          {category.groupsTitle[lang]}
+                        </h5>
+                      </RevealFade>
+                    )}
+                    <div className="grid sm:grid-cols-2 gap-x-8 gap-y-8">
                       {category.groups.map((group, groupIdx) => (
-                        <RevealFade key={group.title.es} delay={(category.dishes.length + groupIdx) * 90}>
+                        <RevealFade key={group.title.es} delay={(category.dishes.length + 1 + groupIdx) * 90}>
                           <h5 className="font-serif text-base font-semibold text-gray-800 uppercase tracking-wide mb-3">
                             {group.title[lang]}
                           </h5>
@@ -162,6 +149,7 @@ export default function Carta() {
                           </div>
                         </RevealFade>
                       ))}
+                    </div>
                     </div>
                   )}
                 </div>

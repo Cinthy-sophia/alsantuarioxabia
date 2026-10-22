@@ -20,6 +20,9 @@ export const siteConfig = {
     'https://www.google.com/maps/dir/?api=1&destination=' +
     encodeURIComponent('Ctra. del Cap de Sant Antoni, 27, 03730 Xàbia, Alicante'),
   reservation: {
-    url: 'https://www.covermanager.com/reservation/module_restaurant/Al-Santurario-Restaurante/catalan',
+    url: {
+      es: 'https://www.covermanager.com/reservation/module_restaurant/Al-Santurario-Restaurante/catalan',
+      en: 'https://www.covermanager.com/reservation/module_restaurant/Al-Santurario-Restaurante/english',
+    },
   },
 };

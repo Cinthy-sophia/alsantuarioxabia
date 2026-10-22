@@ -3,8 +3,24 @@ import { useIsMobile } from '../hooks/useIsMobile';
 import { useScrollY } from '../hooks/useScrollY';
 import { scrollToSection } from '../utils/scroll';
 import { colors } from '../theme';
+import { useLang } from '../i18n/lang';
+
+const copy = {
+  es: {
+    imageAlt: 'Fachada del restaurante Al Santuario al anochecer',
+    discover: 'Descubre nuestra carta',
+    reserve: 'Reserva una mesa',
+  },
+  en: {
+    imageAlt: 'Front of Al Santuario restaurant at dusk',
+    discover: 'Discover our menu',
+    reserve: 'Book a table',
+  },
+};
 
 export default function Hero({ onReserve }: { onReserve: () => void }) {
+  const { lang } = useLang();
+  const t = copy[lang];
   const isMobile = useIsMobile();
   const scrollY = useScrollY();
   const base = isMobile ? 'frente-movil-3' : 'frente-4';
@@ -19,7 +35,7 @@ export default function Hero({ onReserve }: { onReserve: () => void }) {
           <source srcSet={`${base}.webp`} type="image/webp" />
           <img
             src={`${base}.jpg`}
-            alt="Fachada del restaurante Al Santuario al anochecer"
+            alt={t.imageAlt}
             fetchPriority="high"
             decoding="async"
             className="w-full h-full object-cover"
@@ -36,7 +52,7 @@ export default function Hero({ onReserve }: { onReserve: () => void }) {
           style={{ backgroundColor: colors.heroButtonBg, borderRadius: '99px' }}
         >
           <span className="font-serif text-xl font-bold" style={{ color: colors.heroButtonText }}>
-            Descubre nuestra carta
+            {t.discover}
           </span>
         </button>
 
@@ -46,7 +62,7 @@ export default function Hero({ onReserve }: { onReserve: () => void }) {
           style={{ backgroundColor: colors.heroButtonBg, borderRadius: '99px' }}
         >
           <span className="font-serif text-xl" style={{ color: colors.heroButtonText }}>
-            Reserva una mesa
+            {t.reserve}
           </span>
         </button>
       </div>

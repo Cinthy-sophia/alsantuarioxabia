@@ -3,14 +3,35 @@ import { Menu, X } from 'lucide-react';
 import { siteConfig } from '../config/site';
 import { colors } from '../theme';
 import { scrollToSection } from '../utils/scroll';
+import { useLang } from '../i18n/lang';
+import LanguageSwitch from './LanguageSwitch';
 
 const links = [
-  { id: 'carta', label: 'Carta' },
-  { id: 'historia', label: 'Historia' },
-  { id: 'contacto', label: 'Contacto' },
+  { id: 'carta', label: { es: 'Carta', en: 'Menu' } },
+  { id: 'historia', label: { es: 'Historia', en: 'Our story' } },
+  { id: 'contacto', label: { es: 'Contacto', en: 'Contact' } },
 ];
 
+const copy = {
+  es: {
+    home: 'inicio',
+    reserve: 'Reservar',
+    reserveTable: 'Reservar mesa',
+    openMenu: 'Abrir menú',
+    closeMenu: 'Cerrar menú',
+  },
+  en: {
+    home: 'home',
+    reserve: 'Book',
+    reserveTable: 'Book a table',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+  },
+};
+
 export default function Nav({ onReserve }: { onReserve: () => void }) {
+  const { lang } = useLang();
+  const t = copy[lang];
   const [menuOpen, setMenuOpen] = useState(false);
 
   // Cierra el menú con Escape y evita que el fondo haga scroll mientras está abierto
@@ -43,7 +64,7 @@ export default function Nav({ onReserve }: { onReserve: () => void }) {
     >
       <div className="max-w-6xl mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
-          <button onClick={() => go('hero')} aria-label={`${siteConfig.name} — inicio`}>
+          <button onClick={() => go('hero')} aria-label={`${siteConfig.name} — ${t.home}`}>
             <img
               src="logo.png"
               alt={siteConfig.name}
@@ -61,27 +82,31 @@ export default function Nav({ onReserve }: { onReserve: () => void }) {
                 onClick={() => go(link.id)}
                 className="font-serif text-gray-600 hover:text-emerald-600 transition-colors"
               >
-                {link.label}
+                {link.label[lang]}
               </button>
             ))}
+            <LanguageSwitch />
             <button
               onClick={reserve}
               className="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 rounded-full transition-all duration-300 hover:scale-105 text-sm font-semibold"
             >
-              Reservar
+              {t.reserve}
             </button>
           </div>
 
           {/* Móvil */}
-          <button
-            onClick={() => setMenuOpen((v) => !v)}
-            className="md:hidden text-gray-700 p-2 -mr-2"
-            aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
-            aria-expanded={menuOpen}
-            aria-controls="menu-movil"
-          >
-            {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
+          <div className="md:hidden flex items-center gap-3">
+            <LanguageSwitch />
+            <button
+              onClick={() => setMenuOpen((v) => !v)}
+              className="text-gray-700 p-2 -mr-2"
+              aria-label={menuOpen ? t.closeMenu : t.openMenu}
+              aria-expanded={menuOpen}
+              aria-controls="menu-movil"
+            >
+              {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </div>
         </div>
 
         {menuOpen && (
@@ -92,14 +117,14 @@ export default function Nav({ onReserve }: { onReserve: () => void }) {
                 onClick={() => go(link.id)}
                 className="font-serif text-lg text-gray-700 hover:text-emerald-600 transition-colors text-left py-2"
               >
-                {link.label}
+                {link.label[lang]}
               </button>
             ))}
             <button
               onClick={reserve}
               className="mt-2 bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-3 rounded-full transition-colors font-semibold"
             >
-              Reservar mesa
+              {t.reserveTable}
             </button>
           </div>
         )}

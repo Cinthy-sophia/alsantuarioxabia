@@ -53,6 +53,7 @@ export interface CartaCategory {
   id: string;
   title: { es: string; en: string };
   dishes: Dish[];
+  groupsTitle?: { es: string; en: string };
   groups?: DishGroup[];
 }
 
@@ -64,65 +65,47 @@ export const carta: CartaCategory[] = [
       {
         name: { es: 'Sashimi de lecha', en: 'Lecha sashimi' },
         description: {
-          es: 'Marinado con infusión de naranja y jengibre',
-          en: 'Marinated with orange and ginger infusion',
+          es: 'Marinado con infusión de naranja, jengibre y maracuyá',
+          en: 'Marinated with an orange, ginger and passion fruit infusion',
         },
-        price: { es: '18 €', en: '18 €' },
+        price: { es: '19 €', en: '19 €' },
         allergens: ['pescado', 'apio'],
-      },
-      {
-        name: { es: 'Tomate valenciano', en: 'Valencian tomato' },
-        description: {
-          es: 'Capellán, colatura y raimet de pastor',
-          en: 'Capellán, colatura dressing and "raimet de pastor"',
-        },
-        price: { es: '15 €', en: '15 €' },
-        allergens: ['pescado', 'sulfitos'],
       },
       {
         name: { es: 'Espencat "de las Planas"', en: 'Espencat "de las Planas"' },
         description: {
-          es: 'Y bacalao ahumado',
-          en: 'And smoked cod',
+          es: 'Con capellán',
+          en: 'With capellán',
         },
-        price: { es: '16,50 €', en: '16,50 €' },
+        price: { es: '17 €', en: '17 €' },
         allergens: ['pescado', 'sulfitos'],
       },
       {
-        name: { es: 'Tartar de atún', en: 'Tuna tartare' },
+        name: { es: 'Mi-cuit, foie de pato', en: 'Mi-cuit duck foie gras' },
         description: {
-          es: 'Lomo rojo "Balfegó" 120 grs, quinoa negra, yuzu y salicornia',
-          en: 'Red loin "Balfegó" 120g, black quinoa, yuzu and samphire',
+          es: 'Reducción de moscatel Chipiona y granada con perlas de manzana',
+          en: 'Chipiona Moscatel reduction, pomegranate and apple pearls',
         },
-        price: { es: '30 €', en: '30 €' },
-        allergens: ['pescado', 'sulfitos', 'mostaza', 'sesamo', 'soja'],
+        price: { es: '29 €', en: '29 €' },
+        allergens: ['sulfitos', 'mostaza', 'lacteos', 'gluten'],
       },
       {
-        name: { es: 'Carpaccio de carabinero', en: 'Carabinero carpaccio' },
+        name: { es: 'Anguila ahumada', en: 'Smoked eel' },
         description: {
-          es: 'Con emulsión de gamba y harissa',
-          en: 'With prawn emulsion and harissa',
+          es: 'Ajo blanco y calabaza',
+          en: 'Ajo blanco and pumpkin',
         },
-        price: { es: '32 €', en: '32 €' },
-        allergens: ['pescado', 'sulfitos', 'apio', 'huevos'],
+        price: { es: '28 €', en: '28 €' },
+        allergens: ['gluten', 'frutos-cascara', 'pescado', 'soja'],
       },
       {
-        name: { es: 'Escabeche de codorniz', en: 'Quail escabeche' },
+        name: { es: "Anchoas 'OO'", en: "'OO' anchovies" },
         description: {
-          es: 'Pimiento rojo asado y yema marinada',
-          en: 'Roasted red pepper and marinated egg yolk',
+          es: 'Pimientos del piquillo, aceitunas, cebollas tiernas y vitet',
+          en: 'Piquillo peppers, olives, spring onions and vitet',
         },
-        price: { es: '19 €', en: '19 €' },
-        allergens: ['sulfitos', 'apio', 'huevos', 'moluscos'],
-      },
-      {
-        name: { es: 'Cigala', en: 'Langoustine' },
-        description: {
-          es: 'Ajo blanco y puerro confitado',
-          en: '"Ajo blanco" and confit leek',
-        },
-        price: { es: '21 €', en: '21 €' },
-        allergens: ['crustaceos', 'gluten', 'frutos-cascara'],
+        price: { es: '18 €', en: '18 €' },
+        allergens: ['frutos-cascara', 'pescado', 'sulfitos'],
       },
     ],
   },
@@ -131,31 +114,40 @@ export const carta: CartaCategory[] = [
     title: { es: 'Entrantes calientes', en: 'Hot starters' },
     dishes: [
       {
-        name: { es: 'Pollo marinado en bourbon', en: 'Marinated chicken in bourbon' },
-        description: {
-          es: 'Mayonesa de jalapeño (4 unidades)',
-          en: 'Jalapeño mayonnaise (4 pcs)',
-        },
-        price: { es: '16,50 €', en: '16,50 €' },
-        allergens: ['sulfitos', 'huevos'],
-      },
-      {
         name: { es: 'Vieiras', en: 'Scallops' },
         description: {
-          es: 'Dashi ibérico, judía y curry rojo',
-          en: 'Iberian dashi, beans and red curry',
+          es: 'Dashi ibérico, judías y curry rojo',
+          en: 'Iberian dashi, white beans and red curry',
         },
         price: { es: '28 €', en: '28 €' },
         allergens: ['lacteos', 'pescado', 'moluscos'],
       },
       {
-        name: { es: 'Gambón N°1', en: 'Jumbo prawn n°1' },
+        name: { es: 'Saam de pollo', en: 'Chicken saam' },
         description: {
-          es: 'Kataifi y salsa agridulce (3 unidades)',
-          en: 'Kataifi & sweet and sour sauce (3 pcs)',
+          es: 'Marinado en bourbon y mayonesa de jalapeño (4 unidades)',
+          en: 'Bourbon-marinated chicken, jalapeño mayonnaise (4 pieces)',
         },
-        price: { es: '17 €', en: '17 €' },
-        allergens: ['crustaceos', 'gluten', 'sulfitos'],
+        price: { es: '16,50 €', en: '16,50 €' },
+        allergens: ['sulfitos', 'huevos'],
+      },
+      {
+        name: { es: 'Chopitos', en: 'Chopitos' },
+        description: {
+          es: 'Guisantes en crema, lardo y castañas',
+          en: 'Pea cream, Italian lardo and chestnuts',
+        },
+        price: { es: '18 €', en: '18 €' },
+        allergens: ['sulfitos', 'moluscos', 'crustaceos'],
+      },
+      {
+        name: { es: 'Pulpo crujiente', en: 'Crispy octopus' },
+        description: {
+          es: 'Panceta, cremoso de boniato y reducción de ave',
+          en: 'Bacon, sweet potato purée and chicken jus',
+        },
+        price: { es: '24,50 €', en: '24,50 €' },
+        allergens: ['gluten', 'apio', 'moluscos', 'soja'],
       },
     ],
   },
@@ -164,19 +156,19 @@ export const carta: CartaCategory[] = [
     title: { es: 'Nuestras pastas caseras', en: 'Homemade pasta' },
     dishes: [
       {
-        name: { es: 'Gnocchetti', en: 'Gnocchetti' },
+        name: { es: 'Pappardella', en: 'Pappardella' },
         description: {
-          es: 'De patata con pisto de almendra y gamba blanca',
-          en: 'Made with potato, almond "pisto" and white prawn',
+          es: 'Rellena de calabaza, amaretto y reducción balsámica',
+          en: 'Filled with pumpkin, amaretto and a balsamic reduction',
         },
         price: { es: '24 €', en: '24 €' },
-        allergens: ['gluten', 'lacteos', 'huevos', 'crustaceos', 'frutos-cascara'],
+        allergens: ['gluten', 'lacteos', 'huevos', 'sulfitos', 'mostaza'],
       },
       {
         name: { es: 'Tagliatelle', en: 'Tagliatelle' },
         description: {
-          es: 'Con ragú de pato y su fondo',
-          en: 'With duck ragù and duck gravy',
+          es: 'Con ragú de pato y salsa parmesano',
+          en: 'With duck ragù and parmesan sauce',
         },
         price: { es: '25 €', en: '25 €' },
         allergens: ['gluten', 'huevos', 'lacteos', 'apio', 'sulfitos'],
@@ -188,22 +180,31 @@ export const carta: CartaCategory[] = [
     title: { es: 'Principales', en: 'Main courses' },
     dishes: [
       {
-        name: { es: 'Pescado "Lonja de Xàbia"', en: 'Fish from the "Lonja de Xàbia"' },
+        name: { es: 'Cordero', en: 'Lamb' },
         description: {
-          es: 'Cremoso de boniato con cebollitas "borettane"',
-          en: 'With sweet potato cream and "borettane" onions',
-        },
-        price: { es: '32 € – 39 € según pieza', en: '32 € – 39 € depending on the catch' },
-        allergens: ['pescado', 'lacteos'],
-      },
-      {
-        name: { es: 'Solomillo de novilla VTO', en: 'Beef tenderloin VTO' },
-        description: {
-          es: 'Con milhoja de patata, chimichurri y demi-glace',
-          en: 'With potato mille-feuille, chimichurri and demi-glace',
+          es: 'Parmentier de patata y alcachofa crujiente',
+          en: 'Potato parmentier and crispy artichoke',
         },
         price: { es: '39 €', en: '39 €' },
-        allergens: ['lacteos', 'apio', 'sulfitos'],
+        allergens: ['lacteos', 'apio'],
+      },
+      {
+        name: { es: 'Garbanzos', en: 'Chickpeas' },
+        description: {
+          es: 'Guiso de Pedrosillanos y cigalas nº0 (4 unidades)',
+          en: 'Pedrosillanos chickpea stew and nº0 langoustines (4 pieces)',
+        },
+        price: { es: '28 €', en: '28 €' },
+        allergens: ['apio', 'sulfitos', 'crustaceos', 'frutos-cascara'],
+      },
+      {
+        name: { es: 'Pescado "Lonja de Xàbia"', en: 'Fish from "Lonja de Xàbia"' },
+        description: {
+          es: 'Con salsa de brócolis tiernos y emulsión de anchoa',
+          en: 'With tenderstem broccoli sauce and anchovy emulsion',
+        },
+        price: { es: 'S/M', en: 'MP' },
+        allergens: ['pescado', 'sulfitos', 'lacteos'],
       },
     ],
   },
@@ -218,13 +219,10 @@ export const carta: CartaCategory[] = [
         allergens: ['gluten', 'lacteos', 'huevos'],
       },
       {
-        name: { es: 'Piña "colada"', en: 'Pineapple "colada"' },
-        description: {
-          es: 'Cremoso de chocolate blanco, salsa mou al ron',
-          en: 'Creamy white chocolate, rum mou sauce',
-        },
-        price: { es: '12 €', en: '12 €' },
-        allergens: ['gluten', 'lacteos', 'sulfitos', 'frutos-cascara'],
+        name: { es: 'Tatin de manzana diferente', en: 'Apple tatin with a twist' },
+        description: { es: '', en: '' },
+        price: { es: '11,50 €', en: '11,50 €' },
+        allergens: ['gluten', 'lacteos', 'frutos-cascara'],
       },
       {
         name: { es: 'Tarta casera de queso "Espadán"', en: 'Homemade "Espadán" cheesecake' },
@@ -232,56 +230,63 @@ export const carta: CartaCategory[] = [
           es: 'Bizcocho de fartons y mousse de ruibarbo',
           en: 'Fartons sponge cake and rhubarb mousse',
         },
-        price: { es: '11,50 €', en: '11,50 €' },
+        price: { es: '12 €', en: '12 €' },
         allergens: ['gluten', 'lacteos'],
+      },
+      {
+        name: { es: 'Coulant de chocolate y limón', en: 'Chocolate and lemon coulant' },
+        description: { es: '', en: '' },
+        price: { es: '11 €', en: '11 €' },
+        allergens: ['gluten', 'lacteos', 'frutos-cascara', 'huevos'],
       },
       {
         name: { es: 'Tabla de quesos', en: 'Cheese board' },
         description: {
-          es: 'Inesencia: Alicante, Elda. Leche de cabra moldeado a mano.\nMahón: Menorca, leche de vaca madurado 3 meses.\nMajorero: Fuerteventura, leche de cabra majorera y cubierta de gofio, madurado 2 meses.\nExtramuros: Castellón, Almedijar. Leche de oveja madurado 5 meses.',
-          en: "Inesencia: Alicante, Elda. Hand-moulded goat's milk cheese.\nMahón: Menorca, cow's milk cheese, aged 3 months.\nMajorero: Fuerteventura, Majorera goat's milk cheese coated with gofio, aged 2 months.\nExtramuros: Castellón, Almedijar. Sheep's milk cheese, aged 5 months.",
+          es: 'Servilleta: Lluçanès (Barcelona), leche de cabra pasteurizada.\nExtramuros: Almedíjar (Castellón), leche de oveja, madurado 5 meses.\nInesencia: Elda (Alicante), leche de cabra, moldeado a mano.\nValdeón: Valle de Valdeón (León), leche vaca y cabra, azul envuelto en hoja de arce.',
+          en: "Servilleta: Lluçanès (Barcelona), pasteurized goat's milk.\nExtramuros: Almedíjar (Castellón), sheep's milk, aged 5 months.\nInesencia: Elda (Alicante), goat's milk, hand-molded.\nValdeón: Valle de Valdeón (León), cow's and goat's milk, blue cheese wrapped in maple leaf.",
         },
         price: { es: '23 €', en: '23 €' },
         allergens: ['lacteos'],
       },
     ],
+    groupsTitle: { es: 'Helados artesanales', en: 'Artisan ice creams' },
     groups: [
       {
-        title: { es: 'Helado artesanal', en: 'Artisan ice cream' },
+        title: { es: 'Gelatissim', en: 'Gelatissim' },
         items: [
           {
             name: { es: 'Chocolate de Perú', en: 'Peruvian chocolate' },
-            price: { es: '6,50 €', en: '6.50 €' },
+            price: { es: '6,50 €', en: '6,50 €' },
             allergens: ['soja', 'lacteos'],
           },
           {
             name: { es: 'Vainilla de Madagascar', en: 'Madagascar vanilla' },
-            price: { es: '6,50 €', en: '6.50 €' },
+            price: { es: '6,50 €', en: '6,50 €' },
             allergens: ['lacteos', 'huevos'],
           },
           {
-            name: { es: 'Café blanco', en: 'White coffee' },
-            price: { es: '6,50 €', en: '6.50 €' },
-            allergens: ['lacteos'],
-          },
-          {
-            name: { es: 'Garrofó', en: 'Garrofó' },
-            price: { es: '7,50 €', en: '7.50 €' },
-            allergens: ['lacteos', 'gluten', 'frutos-cascara'],
+            name: { es: 'Romero y limón (sorbete)', en: 'Rosemary and lemon (sorbet)' },
+            price: { es: '6,50 €', en: '6,50 €' },
+            allergens: [],
           },
         ],
       },
       {
-        title: { es: 'Sorbete artesanal', en: 'Artisan sorbet' },
+        title: { es: 'SAÓ (Xàbia)', en: 'SAÓ (Xàbia)' },
         items: [
           {
-            name: { es: 'Romero y limón', en: 'Rosemary and lemon' },
-            price: { es: '6,50 €', en: '6.50 €' },
-            allergens: [],
+            name: { es: 'Algarroba', en: 'Carob' },
+            price: { es: '8,50 €', en: '8,50 €' },
+            allergens: ['lacteos', 'gluten', 'frutos-cascara'],
           },
           {
-            name: { es: 'Manzana verde', en: 'Green apple' },
-            price: { es: '6,50 €', en: '6.50 €' },
+            name: { es: 'Pino y miel', en: 'Pine and honey' },
+            price: { es: '8,50 €', en: '8,50 €' },
+            allergens: ['lacteos'],
+          },
+          {
+            name: { es: 'Mango', en: 'Mango' },
+            price: { es: '8 €', en: '8 €' },
             allergens: [],
           },
         ],

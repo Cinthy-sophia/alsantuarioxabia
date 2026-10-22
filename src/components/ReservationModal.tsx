@@ -1,8 +1,28 @@
 import { useEffect, useRef, useState } from 'react';
 import { Loader2, Phone, X } from 'lucide-react';
 import { siteConfig } from '../config/site';
+import { useLang } from '../i18n/lang';
+
+const copy = {
+  es: {
+    title: 'Reserva tu mesa',
+    close: 'Cerrar',
+    loading: 'Cargando el sistema de reservas…',
+    iframeTitle: 'Motor de reservas',
+    preferCall: '¿Prefieres llamar?',
+  },
+  en: {
+    title: 'Book your table',
+    close: 'Close',
+    loading: 'Loading the booking system…',
+    iframeTitle: 'Booking system',
+    preferCall: 'Prefer to call?',
+  },
+};
 
 export default function ReservationModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const { lang } = useLang();
+  const t = copy[lang];
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const [loaded, setLoaded] = useState(false);
@@ -71,13 +91,13 @@ export default function ReservationModal({ open, onClose }: { open: boolean; onC
       >
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 flex-shrink-0">
           <h2 id="titulo-reserva" className="font-serif text-xl font-bold text-gray-800">
-            Reserva tu mesa
+            {t.title}
           </h2>
           <button
             ref={closeButtonRef}
             onClick={onClose}
             className="text-gray-400 hover:text-gray-800 transition-colors p-1 rounded-full hover:bg-gray-100"
-            aria-label="Cerrar"
+            aria-label={t.close}
           >
             <X className="h-5 w-5" />
           </button>
@@ -91,12 +111,12 @@ export default function ReservationModal({ open, onClose }: { open: boolean; onC
               aria-live="polite"
             >
               <Loader2 className="h-7 w-7 text-emerald-600 animate-spin" />
-              <p className="text-sm text-gray-500">Cargando el sistema de reservas…</p>
+              <p className="text-sm text-gray-500">{t.loading}</p>
             </div>
           )}
           <iframe
-            src={siteConfig.reservation.url}
-            title="Motor de reservas"
+            src={siteConfig.reservation.url[lang]}
+            title={t.iframeTitle}
             onLoad={() => setLoaded(true)}
             className="w-full"
             style={{ minHeight: '500px', height: '100%', border: 'none' }}
@@ -106,7 +126,7 @@ export default function ReservationModal({ open, onClose }: { open: boolean; onC
         {/* Alternativa por teléfono, por si el motor de reservas no carga */}
         <div className="px-6 py-3 border-t border-gray-100 flex-shrink-0 text-center">
           <p className="text-sm text-gray-500">
-            ¿Prefieres llamar?{' '}
+            {t.preferCall}{' '}
             <a
               href={siteConfig.contact.phoneHref}
               className="inline-flex items-center gap-1.5 text-emerald-700 font-semibold hover:text-emerald-800 underline underline-offset-2"

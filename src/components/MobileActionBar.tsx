@@ -1,11 +1,19 @@
 import { CalendarCheck, Navigation, Phone } from 'lucide-react';
 import { siteConfig } from '../config/site';
+import { useLang } from '../i18n/lang';
+
+const copy = {
+  es: { reserve: 'Reservar', call: 'Llamar', directions: 'Cómo llegar' },
+  en: { reserve: 'Book', call: 'Call', directions: 'Directions' },
+};
 
 /**
  * Barra de acciones fija en la parte inferior, solo en móvil.
  * Mantiene reservar / llamar / cómo llegar siempre a un toque de distancia.
  */
 export default function MobileActionBar({ onReserve }: { onReserve: () => void }) {
+  const { lang } = useLang();
+  const t = copy[lang];
   const itemClass =
     'flex-1 flex flex-col items-center justify-center gap-1 py-2.5 text-[11px] font-semibold tracking-wide';
 
@@ -19,12 +27,12 @@ export default function MobileActionBar({ onReserve }: { onReserve: () => void }
     >
       <button onClick={onReserve} className={`${itemClass} text-emerald-700`}>
         <CalendarCheck className="h-5 w-5" />
-        Reservar
+        {t.reserve}
       </button>
 
       <a href={siteConfig.contact.phoneHref} className={`${itemClass} text-gray-700`}>
         <Phone className="h-5 w-5" />
-        Llamar
+        {t.call}
       </a>
 
       <a
@@ -34,7 +42,7 @@ export default function MobileActionBar({ onReserve }: { onReserve: () => void }
         className={`${itemClass} text-gray-700`}
       >
         <Navigation className="h-5 w-5" />
-        Cómo llegar
+        {t.directions}
       </a>
     </div>
   );
