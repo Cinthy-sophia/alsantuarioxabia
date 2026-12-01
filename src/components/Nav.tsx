@@ -5,6 +5,7 @@ import { colors } from '../theme';
 import { scrollToSection } from '../utils/scroll';
 import { useLang } from '../i18n/lang';
 import LanguageSwitch from './LanguageSwitch';
+import AnnouncementBar from './AnnouncementBar';
 
 const links = [
   { id: 'carta', label: { es: 'Carta', en: 'Menu' } },
@@ -62,6 +63,7 @@ export default function Nav({ onReserve }: { onReserve: () => void }) {
       className="fixed top-0 w-full z-50 backdrop-blur-sm border-b border-gray-100"
       style={{ backgroundColor: colors.navBg }}
     >
+      <AnnouncementBar />
       <div className="max-w-6xl mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           <button onClick={() => go('hero')} aria-label={`${siteConfig.name} — ${t.home}`}>

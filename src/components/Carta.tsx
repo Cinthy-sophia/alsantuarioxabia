@@ -162,7 +162,7 @@ export default function Carta() {
 
         <div className="text-center mt-6 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-6">
           <a
-            href="/Carta%20Platos%20final.pdf"
+            href="/hneyosekcn1t.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center space-x-2 text-emerald-700 hover:text-emerald-800 transition-colors text-sm font-semibold"
@@ -171,7 +171,7 @@ export default function Carta() {
             <span>{t.pdfDishes}</span>
           </a>
           <a
-            href="/postresss.pdf"
+            href="/0pcpbdll6sey.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center space-x-2 text-emerald-700 hover:text-emerald-800 transition-colors text-sm font-semibold"
